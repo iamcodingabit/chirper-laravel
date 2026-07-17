@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Chirp;
 use Illuminate\Http\Request;
 
 class ChirpController extends Controller
@@ -11,23 +12,11 @@ class ChirpController extends Controller
      */
     public function index()
     {
-        $chirps = [
-          [
-            'author' => 'sonofawitch',
-            'message' => 'Just finished Bayonetta 3, its alright, not better than 2 especially not better than 1',
-            'time' => '5 minutes ago',
-          ],
-          [
-            'author' => 'StupidSexyKyle',
-            'message' => 'This crimson mod is insane, even better than the switch special edition for DMC 3!',
-            'time' => '10 minutes ago',
-          ],
-          [
-            'author' => 'vergil',
-            'message' => 'IntelliSense? More like STOPPPP INTERRUPTING ME TYPIINGGGG',
-            'time' => '1 hour ago',
-          ],
-        ];
+        $chirps = Chirp::with('user')
+                ->latest()
+                ->take(50)
+                ->get();
+            
         return view('home', ['chirps' => $chirps]);
     }
 
