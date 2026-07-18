@@ -20,8 +20,14 @@
                             maxlength="255"
                             required
                         ></textarea>
-                    </div>
 
+                        @error('message')
+                            <div class="label">
+                                <span class="label-text-all text-error">{{ $message }}</span>
+                            </div>
+                        @enderror
+                    </div>
+                    
                     <div class="mt-4 flex items-center justify-end">
                         <button type="submit" class="btn btn-primary btn-sm">
                             Chirp
